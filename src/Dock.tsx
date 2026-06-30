@@ -38,7 +38,7 @@ function Dock({ refs }: DockProps) {
   return (
     <nav className="dock">
       <h1><a href="#">Beau Yancey</a></h1>
-      <h3>Software Engineer</h3>
+      <p className="headline">Software Engineer</p>
       <img className="headshot" alt="Beau" src="headshot.png" />
       <ul className="nav-list">
         <li>

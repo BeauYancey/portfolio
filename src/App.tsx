@@ -110,20 +110,20 @@ function App() {
           <h2 className="sticky-header">About</h2>
           <p>
             Hi, I'm glad you're here! You're more than welcome to skip to
-            the <a href="#experience">experience</a> or <a href="#contact">contact</a> sections
+            the <a href="#experience">experience</a> or <a href="#projects">projects</a> sections
             but I'd love to tell you a bit about myself first :)
           </p>
           <p>
             I've been coding since I was 12. I didn't love it at first though, so I took a break from it and only
             picked it up again when I was a freshman at Brigham Young University. I graduated in December
             of 2025 with a degree in computer science and an emphasis in software engineering. I love building
-            practical and elegant products, be it a website or software.
+            practical APIs, elegant interfaces, and purposeful services.
           </p>
           <p>
-            When I'm not at my computer, I'm usually playing board games, baking with my <a className="hover-info">sourdough
-            starter<span className="hidden-info">His name is Lars</span></a>, at the gym, or spending quality time with my 
-            beautiful wife. Shoutout to my beloved <a href="https://hayleynickels.framer.website/" target='_blank' rel="noreferrer">Hayley</a> for the 
-            artwork on this page.
+            When I'm not at my computer, I'm usually playing board games, baking with my sourdough 
+            starter, at the gym, or spending quality time with my beautiful wife. Shoutout to my 
+            beloved <a href="https://hayleynickels.framer.website/" target='_blank' rel="noreferrer">Hayley</a>{" "} 
+            for the artwork on this page.
           </p>
           <div className="inline-imgs">
             <img src="baking.png" alt="baking" />
@@ -157,7 +157,7 @@ function App() {
             <div>
               <p>
                 I am always looking for opportunities to bring your dreams to life. If you want to hire a developer 
-                with a commitment to excellence and an enthusiasm for learning new technologies, reach out  to me 
+                with a commitment to excellence and an enthusiasm for learning new technologies, reach out to me 
                 on <a href="https://www.linkedin.com/in/beau-yancey" target="_blank" rel="noreferrer">LinkedIn</a> today.
               </p>
               {/* <ContactForm /> */}

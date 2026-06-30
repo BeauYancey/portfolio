@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: Figtree, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -56,37 +58,13 @@ p {
   object-fit: cover;
 }
 
-.hover-info {
-  position: relative;
-  display: inline-block;
-}
-
-.hover-info .hidden-info {
-  visibility: hidden;
-  background-color: #DFE6F5;
-  color: #213547;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 6px;
- 
-  position: absolute;
-  z-index: 1;
-  top: 100%;
-  left: 0;
-  width: 100%
-}
-
-.hover-info:hover .hidden-info {
-  visibility: visible;
-}
-
 main {
   width: 55vw;
 }
 
-a, .hover-info {
-  text-decoration: none;
-  color: #597DB0;
+a {
+  text-decoration: underline;
+  color: #5377AC;
 }
 
 #experience > div {
@@ -99,6 +77,11 @@ a, .hover-info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1em;
+}
+
+.project-title {
+  margin: 0;
+  color: #5377AC
 }
 
 #contact > div {
@@ -137,13 +120,19 @@ a, .hover-info {
   margin: 0;
 }
 
-.dock h3 {
+.dock .headline {
   margin: 0;
   margin-bottom: 1em;
+  font-size: 1.15em;
+  font-weight: bold;
 }
 
 .dock ul {
   margin-top: 3em;
+}
+
+.dock a {
+  text-decoration: none;
 }
 
 .social-links {
@@ -323,7 +312,7 @@ ul > li {
     background-color: #ffffffee;
     width: 100%;
     margin: 0;
-    color: #597DB0;
+    color: #5377AC;
   }
 
   .ex-card {
