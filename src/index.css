@@ -28,7 +28,7 @@ body {
   width: 100%
 }
 
-/* App.tsx */
+/* Page layout */
 
 .content {
   display: flex;
@@ -40,8 +40,17 @@ section {
   scroll-margin-top: 5vh;
 }
 
+/* Keep desktop section headings available to assistive technology. */
 .sticky-header {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 p {
@@ -51,10 +60,12 @@ p {
 .inline-imgs {
   display: flex;
   justify-content: space-around;
+  align-items: center;
 }
 
 .inline-imgs > img {
   width: 40%;
+  height: auto;
   object-fit: cover;
 }
 
@@ -79,6 +90,25 @@ a {
   gap: 1em;
 }
 
+.project-card {
+  background-color: #DFE6F560;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5em;
+  border-radius: .725em;
+}
+
+.project-description {
+  font-size: inherit;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375em;
+  font-size: smaller;
+}
+
 .project-title {
   margin: 0;
   color: #5377AC
@@ -89,12 +119,13 @@ a {
   grid-template-columns: 1fr 4fr;
 }
 
-#contact img[alt="Beau"] {
+.contact-portrait {
+  width: auto;
   height: 65vh;
   object-fit: cover;
 }
 
-#contact img[alt="Hayley and Beau"] {
+.contact-couple {
   display: none;
 }
 
@@ -182,6 +213,7 @@ ul > li {
 }
 
 .social {
+  width: auto;
   height: 2em;
   object-fit: cover;
 }
@@ -306,6 +338,10 @@ ul > li {
   
   .sticky-header {
     display: block;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
     padding: .25em 0;
     position: sticky;
     top: 0;
@@ -313,6 +349,10 @@ ul > li {
     width: 100%;
     margin: 0;
     color: #5377AC;
+  }
+
+  .section-header-spaced {
+    margin-bottom: 1em;
   }
 
   .ex-card {
@@ -349,7 +389,7 @@ ul > li {
     display: flex;
     flex-direction: column-reverse
   }
-  #contact img[alt="Hayley and Beau"] {
+  .contact-couple {
     display: inline;
     width: 100%;
     margin-top: 1em;
@@ -357,18 +397,18 @@ ul > li {
     height: auto;
   }
 
-  #contact img[alt="Beau"] {
+  .contact-portrait {
     display: none
   }
 }
 
 @media (max-width: 512px) {
 
-  img[alt="Beau and Hayley"] {
+  .about-couple {
     display: none;
   }
 
-  img[alt="baking"] {
+  .about-baking {
     width: 100%
   }
 }
@@ -402,5 +442,16 @@ ul > li {
 
   .sticky-header {
     background-color: #242424EE;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .nav-indicator,
+  .btn {
+    transition: none;
   }
 }

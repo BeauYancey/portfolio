@@ -29,13 +29,13 @@ export default async function Home() {
             for the artwork on this page.
           </p>
           <div className="inline-imgs">
-            <img src="/baking.png" alt="baking" />
-            <img src="/Heau.png" alt="Beau and Hayley" />
+            <img className="about-baking" src="/baking.png" alt="baking" width={1547} height={1434} />
+            <img className="about-couple" src="/Heau.png" alt="Beau and Hayley" width={1337} height={1151} />
           </div>
         </section>
 
         <section id="experience">
-          <h2 className="sticky-header" style={{ marginBottom: '1em' }}>Experience</h2>
+          <h2 className="sticky-header section-header-spaced">Experience</h2>
           <div>
             {experience.map((ex) => (
               <ExCard key={ex.role + ex.co} ex={ex} />
@@ -44,7 +44,7 @@ export default async function Home() {
         </section>
 
         <section id="projects">
-          <h2 className="sticky-header" style={{ marginBottom: '1em' }}>Projects</h2>
+          <h2 className="sticky-header section-header-spaced">Projects</h2>
           <div className="projects-grid">
             {projects.map((prj) => (
               <ProjectCard key={prj.name} project={prj} />
@@ -55,8 +55,8 @@ export default async function Home() {
         <section id="contact">
           <h2 className="sticky-header">Contact</h2>
           <div>
-            <img src="/Beau.png" alt="Beau" />
-            <img src="/Heau.png" alt="Hayley and Beau" />
+            <img className="contact-portrait" src="/Beau.png" alt="Beau" width={422} height={1151} />
+            <img className="contact-couple" src="/Heau.png" alt="Hayley and Beau" width={1337} height={1151} />
             <div>
               <p>
                 I am always looking for opportunities to bring your dreams to life. If you want to hire a developer 

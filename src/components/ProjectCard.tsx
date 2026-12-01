@@ -6,15 +6,15 @@ interface ProjectCardProps {
 
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="ex-card" style={{ padding: '1.5em', borderRadius: '.725em', flexDirection: 'column' }}>
+    <div className="project-card">
       {project.link
         ? <a href={project.link} target="_blank" rel="noreferrer">
             <h3 className='project-title'>{project.name} 🔗</h3>
           </a>
         : <h3 className='project-title'>{project.name}</h3>
       }
-      <p style={{ fontSize: 'unset' }}>{project.desc}</p>
-      <div className="ex-skills" style={{ gap: '.375em', fontSize: 'smaller' }}>
+      <p className="project-description">{project.desc}</p>
+      <div className="project-tech">
         {project.tech.map((skill) => (
           <div className="skill" key={skill}>{skill}</div>
         ))}
