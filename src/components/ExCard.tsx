@@ -1,4 +1,4 @@
-import type { Experience } from './App'
+import type { Experience } from '../types/Experience'
 
 interface ExCardProps {
   ex: Experience
