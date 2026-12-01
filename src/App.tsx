@@ -1,15 +1,6 @@
-import { useRef } from 'react'
-import type { RefObject } from 'react'
 import Dock from './Dock'
 import ExCard from './ExCard'
 import ProjectCard from './ProjectCard'
-
-type SectionName = 'about' | 'experience' | 'projects' | 'contact'
-
-export interface SectionRef {
-  name: SectionName
-  ref: RefObject<HTMLElement>
-}
 
 export interface Experience {
   dates: string
@@ -28,18 +19,6 @@ export interface Project {
 }
 
 function App() {
-  const aboutRef = useRef<HTMLElement>(null)
-  const xpRef = useRef<HTMLElement>(null)
-  const contactRef = useRef<HTMLElement>(null)
-  const projectsRef = useRef<HTMLElement>(null)
-
-  const refs: SectionRef[] = [
-    { name: 'about', ref: aboutRef },
-    { name: 'experience', ref: xpRef },
-    { name: 'contact', ref: contactRef },
-    { name: 'projects', ref: projectsRef },
-  ]
-
   const experience: Experience[] = [
     {
       dates: 'MAY 2025 - PRESENT',
@@ -104,9 +83,9 @@ function App() {
 
   return (
     <div className="content">
-      <Dock refs={refs} />
+      <Dock />
       <main>
-        <section ref={aboutRef} id="about">
+        <section id="about">
           <h2 className="sticky-header">About</h2>
           <p>
             Hi, I'm glad you're here! You're more than welcome to skip to
@@ -126,12 +105,12 @@ function App() {
             for the artwork on this page.
           </p>
           <div className="inline-imgs">
-            <img src="baking.png" alt="baking" />
-            <img src="Heau.png" alt="Beau and Hayley" />
+            <img src="/baking.png" alt="baking" />
+            <img src="/Heau.png" alt="Beau and Hayley" />
           </div>
         </section>
 
-        <section ref={xpRef} id="experience">
+        <section id="experience">
           <h2 className="sticky-header" style={{ marginBottom: '1em' }}>Experience</h2>
           <div>
             {experience.map((ex) => (
@@ -140,7 +119,7 @@ function App() {
           </div>
         </section>
 
-        <section ref={projectsRef} id="projects">
+        <section id="projects">
           <h2 className="sticky-header" style={{ marginBottom: '1em' }}>Projects</h2>
           <div className="projects-grid">
             {projects.map((prj) => (
@@ -149,11 +128,11 @@ function App() {
           </div>
         </section>
 
-        <section ref={contactRef} id="contact">
+        <section id="contact">
           <h2 className="sticky-header">Contact</h2>
           <div>
-            <img src="Beau.png" alt="Beau" />
-            <img src="Heau.png" alt="Hayley and Beau" />
+            <img src="/Beau.png" alt="Beau" />
+            <img src="/Heau.png" alt="Hayley and Beau" />
             <div>
               <p>
                 I am always looking for opportunities to bring your dreams to life. If you want to hire a developer 

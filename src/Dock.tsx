@@ -1,45 +1,42 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import type { SectionRef } from './App'
+type SectionName = 'about' | 'experience' | 'projects' | 'contact'
+const sections: SectionName[] = ['about', 'experience', 'projects', 'contact']
 
-interface DockProps {
-  refs: SectionRef[]
-}
-
-function Dock({ refs }: DockProps) {
-  const [active, setActive] = useState<SectionRef['name']>('about')
-
-  const githubLogo = window.matchMedia?.('(prefers-color-scheme: dark)').matches
-    ? 'github-white.png'
-    : 'github.png'
+function Dock() {
+  const [active, setActive] = useState<SectionName>('about')
 
   useEffect(() => {
     const handleScroll = () => {
-      refs.forEach((obj) => {
-        if (obj.ref.current) {
-          const rect = obj.ref.current.getBoundingClientRect()
-          const threshold = 0.25 * (window.innerHeight || document.documentElement.clientHeight)
-          const isVisible = rect.bottom >= threshold && rect.top <= threshold
-
-          if (isVisible) {
-            setActive(obj.name)
+      const threshold = 0.25 * window.innerHeight
+      for (const name of sections) {
+        const section = document.getElementById(name)
+        if (section) {
+          const rect = section.getBoundingClientRect()
+          if (rect.bottom >= threshold && rect.top <= threshold) {
+            setActive(name)
+            break
           }
         }
-      })
+      }
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
     handleScroll()
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
     }
-  }, [refs])
+  }, [])
 
   return (
     <nav className="dock">
       <h1><a href="#">Beau Yancey</a></h1>
       <p className="headline">Software Engineer</p>
-      <img className="headshot" alt="Beau" src="headshot.png" />
+      <img className="headshot" alt="Beau" src="/headshot.png" />
       <ul className="nav-list">
         <li>
           <a className={'nav-link' + (active === 'about' ? ' active' : '')} href="#about">
@@ -67,9 +64,9 @@ function Dock({ refs }: DockProps) {
         </li>
       </ul>
       <ul className="social-links">
-        <li><a href="https://github.com/BeauYancey" target="_blank" rel="noreferrer"><img className="social" src={githubLogo} alt="GitHub" /></a></li>
-        <li><a href="https://www.instagram.com/beaujyancey/" target="_blank" rel="noreferrer"><img className="social" src="insta.png" alt="Instagram" /></a></li>
-        <li><a href="https://www.linkedin.com/in/beau-yancey/" target="_blank" rel="noreferrer"><img className="social" src="linkedin.png" alt="LinkedIn" /></a></li>
+        <li><a href="https://github.com/BeauYancey" target="_blank" rel="noreferrer"><picture><source srcSet="/github-white.png" media="(prefers-color-scheme: dark)" /><img className="social" src="/github.png" alt="GitHub" /></picture></a></li>
+        <li><a href="https://www.instagram.com/beaujyancey/" target="_blank" rel="noreferrer"><img className="social" src="/insta.png" alt="Instagram" /></a></li>
+        <li><a href="https://www.linkedin.com/in/beau-yancey/" target="_blank" rel="noreferrer"><img className="social" src="/linkedin.png" alt="LinkedIn" /></a></li>
       </ul>
     </nav>
   )
