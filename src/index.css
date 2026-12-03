@@ -325,7 +325,7 @@ ul > li {
   }
 
   .social-links {
-    margin-top: 0 !important;
+    margin-top: 1em !important;
   }
 
   main {
@@ -351,12 +351,22 @@ ul > li {
     color: #5377AC;
   }
 
+  section > p {
+    margin-top: 0.25em;
+  }
+
   .section-header-spaced {
-    margin-bottom: 1em;
+    margin-bottom: 0.25em;
+  }
+
+  #experience > div {
+    gap: 1em;
   }
 
   .ex-card {
     flex-direction: column;
+    padding: 1.5em;
+    border-radius: 0.75em;
   }
 
   .ex-dates {
@@ -366,6 +376,10 @@ ul > li {
 
   .ex-info {
     width: 100%
+  }
+
+  .skill {
+    font-size: 14px;
   }
 
 }
@@ -409,7 +423,7 @@ ul > li {
   }
 
   .about-baking {
-    width: 100%
+    width: 100% !important;
   }
 }
 
@@ -442,6 +456,36 @@ ul > li {
 
   .sticky-header {
     background-color: #242424EE;
+  }
+
+  .ex-card, .project-card {
+    background-color: #0f0f1060;
+  }
+
+  .skill {
+    background-color: #5f74aa60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .nav-indicator,
+  .btn {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .nav-indicator,
+  .btn {
+    transition: none;
   }
 }
 
