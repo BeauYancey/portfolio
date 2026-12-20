@@ -1,4 +1,5 @@
 import Dock from "../components/Dock"
+import ContactForm from "../components/ContactForm"
 import ExCard from "../components/ExCard"
 import ProjectCard from "../components/ProjectCard"
 import { experience } from "../data/experience"
@@ -63,7 +64,7 @@ export default async function Home() {
                 with a commitment to excellence and an enthusiasm for learning new technologies, reach out to me 
                 on <a href="https://www.linkedin.com/in/beau-yancey" target="_blank" rel="noreferrer">LinkedIn</a> today.
               </p>
-              {/* <ContactForm /> */}
+              <ContactForm />
             </div>
           </div>
         </section>

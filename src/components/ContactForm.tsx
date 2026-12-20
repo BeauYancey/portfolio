@@ -1,76 +1,52 @@
 'use client'
 
-import { useState } from 'react'
-import type { ChangeEvent } from 'react'
+import { useActionState } from 'react'
+import { sendContact } from '../app/actions/contact'
+import type { ContactState } from '../lib/submitContact'
 
-interface ErrorResponse {
-  msg?: string
+const initialState: ContactState = { status: 'idle', message: '' }
+
+async function submit(previousState: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await sendContact(previousState, formData)
+  } catch {
+    return { status: 'error', message: 'Unable to confirm delivery. Please check your connection and try again later.' }
+  }
 }
 
 function ContactForm() {
-  const [name, setName] = useState('')
-  const [respond, setRespond] = useState('')
-  const [subject, setSubject] = useState('')
-  const [body, setBody] = useState('')
-  const [sent, setSent] = useState(false)
-  const [error, setError] = useState('')
-
-  async function sendEmail() {
-    const response = await fetch('https://h8qxlmtby8.execute-api.us-east-1.amazonaws.com/prod/email', {
-      method: 'post',
-      body: JSON.stringify({
-        name,
-        respond,
-        subject,
-        body,
-      }),
-      headers: {
-        'Content-type': 'application/json; charset=UTF-8',
-      },
-    })
-
-    if (response.ok) {
-      setSent(true)
-      setError('')
-      return
-    }
-
-    const res = (await response.json()) as ErrorResponse
-    console.log(res.msg)
-    setSent(false)
-    setError(res.msg ?? 'Failed to send message')
-  }
-
-  const handleInputChange = (setter: (value: string) => void) => (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setter(event.target.value)
-  }
+  const [state, formAction, sending] = useActionState(submit, initialState)
 
   return (
-    <div className="form">
+    <form className="form" action={formAction} aria-busy={sending}>
       <div className="input-group">
-        <span className="input-title">Your Name</span>
-        <input className="input-text" type="text" onChange={handleInputChange(setName)} />
+        <label className="input-title" htmlFor="contact-name">Your Name</label>
+        <input className="input-text" id="contact-name" name="name" type="text" autoComplete="name" maxLength={100} required />
       </div>
       <div className="input-group">
-        <span className="input-title">Your Email</span>
-        <input className="input-text" type="email" onChange={handleInputChange(setRespond)} />
+        <label className="input-title" htmlFor="contact-email">Your Email</label>
+        <input className="input-text" id="contact-email" name="respond" type="email" autoComplete="email" maxLength={254} required />
       </div>
       <div className="input-group">
-        <span className="input-title">Subject</span>
-        <input className="input-text" type="text" onChange={handleInputChange(setSubject)} />
+        <label className="input-title" htmlFor="contact-subject">Subject</label>
+        <input className="input-text" id="contact-subject" name="subject" type="text" maxLength={150} required />
       </div>
       <div className="input-group">
-        <span className="input-title">Body</span>
-        <textarea className="input-text" rows={6} style={{ resize: 'none' }} onChange={handleInputChange(setBody)} />
+        <label className="input-title" htmlFor="contact-body">Message</label>
+        <textarea className="input-text" id="contact-body" name="body" rows={6} minLength={10} maxLength={1000} required />
       </div>
-      {sent
-        ? <button className="btn">Your message has been sent</button>
-        : error
-          ? <button className="btn send-error">{error}</button>
-          : <button className="btn" onClick={sendEmail}>Send</button>}
-    </div>
+      <div className="contact-honeypot" aria-hidden="true">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+      <div role="status" aria-live="polite">
+        {state.status === 'success' && state.message}
+        {state.status === 'error' && <p className="send-error">{state.message}</p>}
+      </div>
+      <button className="btn" type="submit" disabled={sending}>
+        {sending ? 'Sending…' : 'Send'}
+      </button>
+    </form>
   )
 }
 
