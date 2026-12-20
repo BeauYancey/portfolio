@@ -1,7 +1,7 @@
 services:
   portfolio:
     build: .
-    image: portfolio:1.0.0
+    image: portfolio:${VERSION}
     env_file:
       - .env.local
     ports:
