@@ -227,6 +227,19 @@ ul > li {
   row-gap: 1em;
 }
 
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 .input-group {
   width: 100%;
   display: flex;
@@ -244,6 +257,10 @@ ul > li {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+textarea.input-text {
+  resize: vertical;
 }
 
 .input-text {
