@@ -1,0 +1,7 @@
+services:
+  portfolio:
+    build: .
+    image: portfolio:1.0.0
+    ports:
+      - "127.0.0.1:2328:2328"
+    restart: unless-stopped
